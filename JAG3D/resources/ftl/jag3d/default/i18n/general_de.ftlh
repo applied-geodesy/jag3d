@@ -78,8 +78,11 @@
 							<#if projection_major_axis?? && projection_minor_axis??><li>Referenzellipsoid: a = ${projection_major_axis?string[df_length]}&nbsp;${unit_abbr_length}, b = ${projection_minor_axis?string[df_length]}&nbsp;${unit_abbr_length}</li></#if>
 						</#if>
 
-						<#if reduction_distance?? && reduction_distance && (projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM')><li>Streckenreduktion</li></#if>
-						<#if reduction_direction?? && reduction_direction && (projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM')><li>Richtungsreduktion</li></#if>
+						<#if projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM'>
+							<#if projection_false_easting??><li>Rechtswertzuschlag: &Delta;y = ${projection_false_easting?string[df_length]}&nbsp;${unit_abbr_length}</li></#if>
+							<#if reduction_distance?? && reduction_distance><li>Streckenreduktion</li></#if>
+							<#if reduction_direction?? && reduction_direction><li>Richtungsreduktion</li></#if>
+						</#if>
 						
 						<#if reduction_height?? && reduction_height><li>H&ouml;henreduktion</li></#if>
 						<#if reduction_earth_curvature?? && reduction_earth_curvature><li>Erdkr&uuml;mmungsreduktion</li></#if>

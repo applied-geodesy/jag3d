@@ -381,6 +381,7 @@ public class FTLReport {
 				+ "\"projection_type\", "
 				+ "\"reference_latitude\", \"reference_longitude\", \"reference_height\", "
 				+ "\"major_axis\", \"minor_axis\", "
+				+ "\"false_easting\", "
 				+ "\"x0\", \"y0\", \"z0\", \"type\" AS \"task_type\" "
 				+ "FROM \"ReductionTask\" "
 				+ "RIGHT JOIN \"ReductionDefinition\" ON \"ReductionTask\".\"reduction_id\" = \"ReductionDefinition\".\"id\" "
@@ -397,6 +398,7 @@ public class FTLReport {
 			double referenceHeight        = rs.getDouble("reference_height");
 			double majorAxis              = rs.getDouble("major_axis");
 			double minorAxis              = rs.getDouble("minor_axis");
+			double offsetY                = rs.getDouble("false_easting");
 			double principalPointX0       = rs.getDouble("x0");
 			double principalPointY0       = rs.getDouble("y0");
 			double principalPointZ0       = rs.getDouble("z0");
@@ -423,6 +425,9 @@ public class FTLReport {
 				this.setParam("projection_reference_height",   options.convertLengthToView(referenceHeight));
 				this.setParam("projection_reference_latitude", options.convertAngleToView(referenceLatitude));
 				this.setParam("projection_earth_radius",       options.convertLengthToView(Ellipsoid.createEllipsoidFromMinorAxis(majorAxis, minorAxis).getRadiusOfConformalSphere(referenceLatitude)));
+				
+				if (projectionType == ProjectionType.GAUSS_KRUEGER || projectionType == ProjectionType.UTM) 
+					this.setParam("projection_false_easting",  options.convertLengthToView(offsetY));
 
 				switch(taskType) {
 				case DIRECTION:
