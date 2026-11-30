@@ -150,7 +150,8 @@ public class MenuEventHandler implements EventHandler<ActionEvent> {
 		case IMPORT_BEO:
 		case IMPORT_GSI1D:
 		case IMPORT_GSI2D:
-		case IMPORT_GSI2DH:
+		case IMPORT_GSI2DH_INCLUSIVE_IH_TH:
+		case IMPORT_GSI2DH_EXCLUSIVE_IH_TH:
 		case IMPORT_GSI3D:
 		case IMPORT_LAND_XML1D:
 		case IMPORT_LAND_XML2D:
@@ -158,7 +159,8 @@ public class MenuEventHandler implements EventHandler<ActionEvent> {
 		case IMPORT_M5:
 		case IMPORT_GKA:
 		case IMPORT_JOB_XML2D:
-		case IMPORT_JOB_XML2DH:
+		case IMPORT_JOB_XML2DH_INCLUSIVE_IH_TH:
+		case IMPORT_JOB_XML2DH_EXCLUSIVE_IH_TH:
 		case IMPORT_JOB_XML3D:
 		case IMPORT_DL100:
 		case IMPORT_Z:
