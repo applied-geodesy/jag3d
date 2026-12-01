@@ -396,6 +396,7 @@ public class Direction extends Observation {
 	    	yS = yS - offsetY;
 	    	yE = yE - offsetY;
 
+	    	// Koban 2002, S. 42, Eq (30); Heck 2003, S. 142, Eq 5.74
 	    	double k = -(xE - xS) * (2.0*yS + yE)/(6.0*R*R*scale*scale);
 	    	obsDir = MathExtension.MOD(obsDir + k, 2.0*Math.PI);
 		}
