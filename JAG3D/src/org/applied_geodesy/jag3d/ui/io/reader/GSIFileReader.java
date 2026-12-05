@@ -201,13 +201,13 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 		String itemName = this.createItemName(null, null);
 
 		// Speichere Punkte
-		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.points1d.isEmpty()) 
+		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.points1d.isEmpty()) 
 			this.lastTreeItem = this.savePoints(itemName, TreeItemType.DATUM_POINT_1D_LEAF, this.points1d);
 
-		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.points2d.isEmpty()) 
+		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.points2d.isEmpty()) 
 			this.lastTreeItem = this.savePoints(itemName, TreeItemType.DATUM_POINT_2D_LEAF, this.points2d);
 
-		if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.points3d.isEmpty())
+		if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.points3d.isEmpty())
 			this.lastTreeItem = this.savePoints(itemName, TreeItemType.DATUM_POINT_3D_LEAF, this.points3d);
 
 		// Speichere Daten
@@ -500,19 +500,23 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 				if (deltaH != null) {
 					TerrestrialObservationRow obs = new TerrestrialObservationRow();
 					obs.setStartPointName(this.startPointName);
-					obs.setEndPointName(this.endPointName);
-
-					// Delta-Hs sind bereits um ih und th korrigiert, daher Null
-					obs.setInstrumentHeight(0.0);
-					obs.setReflectorHeight(0.0);
-
-					obs.setInstrumentHeight(0.0);
-					obs.setReflectorHeight(0.0);
+					obs.setEndPointName(this.endPointName);		
+					
+					// Delta-Hs in GSI sind bereits um ih und th korrigiert, daher ih = th = Null
+					if (this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) {
+						obs.setInstrumentHeight(this.ih);
+						obs.setReflectorHeight(this.th);
+						obs.setValueApriori(deltaH - this.ih + this.th); // Reduziere dH um ih und th
+					}
+					else {
+						obs.setInstrumentHeight(0.0);
+						obs.setReflectorHeight(0.0);
+						obs.setValueApriori(deltaH);
+					}
 
 					if (dist2d != null && dist2d > 0)
 						obs.setDistanceApriori(dist2d);
-
-					obs.setValueApriori(deltaH);
+					
 					this.leveling.add(obs);
 				}
 
@@ -580,15 +584,15 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 				point.setYApriori(y);
 				point.setZApriori(z);
 
-				if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT) && x != null && y != null && z != null) {
+				if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && x != null && y != null && z != null) {
 					this.pointMap.put(pointName, point);
 					this.points3d.add(point);
 				}
-				else if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) && x != null && y != null) {
+				else if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && x != null && y != null) {
 					this.pointMap.put(pointName, point);
 					this.points2d.add(point);
 				}
-				else if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT) && z != null) {
+				else if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && z != null) {
 					this.pointMap.put(pointName, point);
 					this.points1d.add(point);
 				}
@@ -596,16 +600,16 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 			else if (this.pointMap.containsKey(pointName)) {
 				PointRow point = this.pointMap.get(pointName);
 				if (this.hasZerosCoordinates(point)) {
-					if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT) && x != null && y != null && z != null) {
+					if ((this.dim == DimensionType.SPATIAL || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && x != null && y != null && z != null) {
 						point.setXApriori(x);
 						point.setYApriori(y);
 						point.setZApriori(z);
 					}
-					else if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) && x != null && y != null) {
+					else if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && x != null && y != null) {
 						point.setXApriori(x);
 						point.setYApriori(y);
 					}
-					else if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT) && z != null) {
+					else if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && z != null) {
 						point.setZApriori(z);
 					}
 				}
@@ -712,7 +716,7 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 	
 	private void saveObservationGroups(boolean forceSaving) throws SQLException {
 		// Speichere Daten bspw. Richtungen, da diese Satzweise zu halten sind
-		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.leveling.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.LEVELING))) {
+		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.leveling.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.LEVELING))) {
 			this.addLevelingData(this.levelingData);
 			this.lastPointNameForeSightReading = null;
 			this.levelingData = null;
@@ -723,7 +727,7 @@ public class GSIFileReader extends SourceFileReader<TreeItem<TreeItemValue>> {
 		if (this.dim != DimensionType.HEIGHT && !this.directions.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.DIRECTION)))
 			this.lastTreeItem = this.saveObservationGroup(TreeItemType.DIRECTION_LEAF, this.directions);
 
-		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.horizontalDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.HORIZONTAL_DISTANCE))) 
+		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.horizontalDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.HORIZONTAL_DISTANCE))) 
 			this.lastTreeItem = this.saveObservationGroup(TreeItemType.HORIZONTAL_DISTANCE_LEAF, this.horizontalDistances);
 
 		if (this.dim == DimensionType.SPATIAL && !this.slopeDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.SLOPE_DISTANCE)))

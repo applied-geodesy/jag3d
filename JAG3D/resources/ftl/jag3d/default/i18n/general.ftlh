@@ -78,9 +78,12 @@
 							<#if projection_reference_latitude?? && projection_reference_longitude?? && projection_reference_height??><li>Global principal point: &phi;<sub>0</sub> = ${projection_reference_latitude?string[df_angle]}&nbsp;${unit_abbr_angle}, &lambda;<sub>0</sub> = ${projection_reference_longitude?string[df_angle]}&nbsp;${unit_abbr_angle}, h<sub>0</sub> = ${projection_reference_height?string[df_length]}&nbsp;${unit_abbr_length}</li></#if>
 							<#if projection_major_axis?? && projection_minor_axis??><li>Reference ellipsoid: a = ${projection_major_axis?string[df_length]}&nbsp;${unit_abbr_length}, b = ${projection_minor_axis?string[df_length]}&nbsp;${unit_abbr_length}</li></#if>
 						</#if>
-
-						<#if reduction_distance?? && reduction_distance && (projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM')><li>Distance reduction</li></#if>
-						<#if reduction_direction?? && reduction_direction && (projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM')><li>Direction reduction</li></#if>
+						
+						<#if projection_type == 'GAUSS_KRUEGER' || projection_type == 'UTM'>
+							<#if projection_false_easting??><li>False easting: &Delta;y = ${projection_false_easting?string[df_length]}&nbsp;${unit_abbr_length}</li></#if>
+							<#if reduction_distance?? && reduction_distance><li>Distance reduction</li></#if>
+							<#if reduction_direction?? && reduction_direction><li>Direction reduction</li></#if>
+						</#if>
 
 						<#if reduction_height?? && reduction_height><li>Height reduction</li></#if>
 						<#if reduction_earth_curvature?? && reduction_earth_curvature><li>Earth's curvature reduction</li></#if>

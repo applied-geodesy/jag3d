@@ -462,22 +462,24 @@ public class UIMenuBuilder {
 		MenuItem importGNSS2DFlatItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.flat.gnss.2d.label", "GNSS baselines 2D"), true, MenuItemType.IMPORT_FLAT_GNSS2D, null, this.menuEventHandler, true);
 		MenuItem importGNSS3DFlatItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.flat.gnss.3d.label", "GNSS baselines 3D"), true, MenuItemType.IMPORT_FLAT_GNSS3D, null, this.menuEventHandler, true);
 
-		Menu importHexagonFlatMenu = createMenu(i18n.getString("UIMenuBuilder.menu.import.hexagon.label", "Hexagon/Leica"), true);
-		MenuItem gsi1DFileItem  = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.1d.label",  "GSI 1D"),   true, MenuItemType.IMPORT_GSI1D,  null, this.menuEventHandler, true);
-		MenuItem gsi2DFileItem  = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.2d.label",  "GSI 2D"),   true, MenuItemType.IMPORT_GSI2D,  null, this.menuEventHandler, true);
-		MenuItem gsi2DHFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.2dh.label", "GSI 2D+H"), true, MenuItemType.IMPORT_GSI2DH, null, this.menuEventHandler, true);
-		MenuItem gsi3DFileItem  = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.3d.label",  "GSI 3D"),   true, MenuItemType.IMPORT_GSI3D,  null, this.menuEventHandler, true);
+		Menu importHexagonFlatMenu     = createMenu(i18n.getString("UIMenuBuilder.menu.import.hexagon.label", "Hexagon/Leica"), true);
+		MenuItem gsi1DFileItem         = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.1d.label",  "GSI 1D"),   true, MenuItemType.IMPORT_GSI1D,  null, this.menuEventHandler, true);
+		MenuItem gsi2DFileItem         = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.2d.label",  "GSI 2D"),   true, MenuItemType.IMPORT_GSI2D,  null, this.menuEventHandler, true);
+		MenuItem gsi2DHincIHTHFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.2dh_inclusive_ihth.label", "GSI 2D+H(ih,th)"), true, MenuItemType.IMPORT_GSI2DH_INCLUSIVE_IH_TH, null, this.menuEventHandler, true);
+		MenuItem gsi2DHexcIHTHFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.2dh_exclusive_ihth.label", "GSI 2D+H"),        true, MenuItemType.IMPORT_GSI2DH_EXCLUSIVE_IH_TH, null, this.menuEventHandler, true);
+		MenuItem gsi3DFileItem         = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.gsi.3d.label",  "GSI 3D"),   true, MenuItemType.IMPORT_GSI3D,  null, this.menuEventHandler, true);
 
 		MenuItem hexml1DFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.landxml.1d.label", "LandXML 1.2 1D"), true, MenuItemType.IMPORT_LAND_XML1D, null, this.menuEventHandler, true);
 		MenuItem hexml2DFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.landxml.2d.label", "LandXML 1.2 2D"), true, MenuItemType.IMPORT_LAND_XML2D, null, this.menuEventHandler, true);
 		MenuItem hexml3DFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.hexagon.landxml.3d.label", "LandXML 1.2 3D"), true, MenuItemType.IMPORT_LAND_XML3D, null, this.menuEventHandler, true);
 
-		Menu importTrimbleFlatMenu = createMenu(i18n.getString("UIMenuBuilder.menu.import.trimble.label", "Trimble/Zeiss"), true);
-		MenuItem m5FileItem        = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.m5.label", "M5 (DiNi)"), true, MenuItemType.IMPORT_M5,  null, this.menuEventHandler, true);
-		MenuItem gkaFileItem       = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.gka.label", "GKA"),      true, MenuItemType.IMPORT_GKA, null, this.menuEventHandler, true);
-		MenuItem jxml2DFileItem    = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.2d.label", "JobXML 2D"),    true, MenuItemType.IMPORT_JOB_XML2D,  null, this.menuEventHandler, true);
-		MenuItem jxml2DHFileItem   = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.2dh.label", "JobXML 2D+H"), true, MenuItemType.IMPORT_JOB_XML2DH, null, this.menuEventHandler, true);
-		MenuItem jxml3DFileItem    = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.3d.label", "JobXML 3D"),    true, MenuItemType.IMPORT_JOB_XML3D,  null, this.menuEventHandler, true);
+		Menu importTrimbleFlatMenu      = createMenu(i18n.getString("UIMenuBuilder.menu.import.trimble.label", "Trimble/Zeiss"), true);
+		MenuItem m5FileItem             = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.m5.label", "M5 (DiNi)"), true, MenuItemType.IMPORT_M5,  null, this.menuEventHandler, true);
+		MenuItem gkaFileItem            = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.gka.label", "GKA"),      true, MenuItemType.IMPORT_GKA, null, this.menuEventHandler, true);
+		MenuItem jxml2DFileItem         = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.2d.label", "JobXML 2D"),    true, MenuItemType.IMPORT_JOB_XML2D,  null, this.menuEventHandler, true);
+		MenuItem jxml2DHincIHTHFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.2dh_inclusive_ihth.label", "JobXML 2D+H(ih,th)"), true, MenuItemType.IMPORT_JOB_XML2DH_INCLUSIVE_IH_TH, null, this.menuEventHandler, true);
+		MenuItem jxml2DHexcIHTHFileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.2dh_exclusive_ihth.label", "JobXML 2D+H"),        true, MenuItemType.IMPORT_JOB_XML2DH_EXCLUSIVE_IH_TH, null, this.menuEventHandler, true);
+		MenuItem jxml3DFileItem         = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.trimble.jobxml.3d.label", "JobXML 3D"),    true, MenuItemType.IMPORT_JOB_XML3D,  null, this.menuEventHandler, true);
 		
 
 		MenuItem dl100FileItem = createMenuItem(i18n.getString("UIMenuBuilder.menu.import.topcon.dl100.label", "DL-100 (Topcon)"), true, MenuItemType.IMPORT_DL100, null, this.menuEventHandler, true);
@@ -490,7 +492,8 @@ public class UIMenuBuilder {
 		importHexagonFlatMenu.getItems().addAll(
 				gsi1DFileItem,
 				gsi2DFileItem,
-				gsi2DHFileItem,
+				gsi2DHincIHTHFileItem,
+				gsi2DHexcIHTHFileItem,
 				gsi3DFileItem,
 				new SeparatorMenuItem(),
 				hexml1DFileItem,
@@ -503,7 +506,8 @@ public class UIMenuBuilder {
 				gkaFileItem,
 				new SeparatorMenuItem(),
 				jxml2DFileItem,
-				jxml2DHFileItem,
+				jxml2DHincIHTHFileItem,
+				jxml2DHexcIHTHFileItem,
 				jxml3DFileItem
 				);
 
@@ -971,8 +975,11 @@ public class UIMenuBuilder {
 		case IMPORT_GSI2D:
 			this.importFile(new GSIFileReader(DimensionType.PLAN), GSIFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.gsi.2d.title", "Import 2D data from GSI files"));
 			break;
-		case IMPORT_GSI2DH:
-			this.importFile(new GSIFileReader(DimensionType.PLAN_AND_HEIGHT), GSIFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.gsi.2dh.title", "Import 2D+H data from GSI files"));
+		case IMPORT_GSI2DH_INCLUSIVE_IH_TH:
+			this.importFile(new GSIFileReader(DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH), GSIFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.gsi.2dh_inclusive_ihth.title", "Import 2D+H(ih,th) data from GSI files"));
+			break;
+		case IMPORT_GSI2DH_EXCLUSIVE_IH_TH:
+			this.importFile(new GSIFileReader(DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH), GSIFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.gsi.2dh_exclusive_ihth.title", "Import 2D+H data from GSI files"));
 			break;
 		case IMPORT_GSI3D:
 			this.importFile(new GSIFileReader(DimensionType.SPATIAL), GSIFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.gsi.3d.title", "Import 3D data from GSI files"));
@@ -981,8 +988,11 @@ public class UIMenuBuilder {
 		case IMPORT_JOB_XML2D:
 			this.importFile(new JobXMLFileReader(DimensionType.PLAN), JobXMLFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.jobxml.2d.title", "Import 2D data from JobXML files"));
 			break;
-		case IMPORT_JOB_XML2DH:
-			this.importFile(new JobXMLFileReader(DimensionType.PLAN_AND_HEIGHT), JobXMLFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.jobxml.2dh.title", "Import 2D+H data from JobXML files"));
+		case IMPORT_JOB_XML2DH_INCLUSIVE_IH_TH:
+			this.importFile(new JobXMLFileReader(DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH), JobXMLFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.jobxml.2dh_inclusive_ihth.title", "Import 2D+H(ih,th) data from JobXML files"));
+			break;
+		case IMPORT_JOB_XML2DH_EXCLUSIVE_IH_TH:
+			this.importFile(new JobXMLFileReader(DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH), JobXMLFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.jobxml.2dh_exclusive_ihth.title", "Import 2D+H data from JobXML files"));
 			break;
 		case IMPORT_JOB_XML3D:
 			this.importFile(new JobXMLFileReader(DimensionType.SPATIAL), JobXMLFileReader.getExtensionFilters(), i18n.getString("UIMenuBuilder.filechooser.import.jobxml.3d.title", "Import 3D data from JobXML files"));

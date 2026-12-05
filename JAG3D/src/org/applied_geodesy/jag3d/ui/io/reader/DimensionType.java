@@ -24,6 +24,7 @@ package org.applied_geodesy.jag3d.ui.io.reader;
 public enum DimensionType {
 	HEIGHT,
 	PLAN,
-	PLAN_AND_HEIGHT,
+	PLAN_AND_HEIGHT_INCLUSIVE_IH_TH,
+	PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH,
 	SPATIAL
 }

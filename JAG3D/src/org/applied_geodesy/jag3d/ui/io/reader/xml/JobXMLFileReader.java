@@ -118,13 +118,13 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 	private TreeItem<TreeItemValue> lastTreeItem = null;
 	
 	public JobXMLFileReader(DimensionType dim) {
-		this.dim = dim == DimensionType.PLAN ? DimensionType.PLAN : dim == DimensionType.PLAN_AND_HEIGHT ? DimensionType.PLAN_AND_HEIGHT : DimensionType.SPATIAL;
+		this.dim = dim == DimensionType.PLAN ? DimensionType.PLAN : dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH ? DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH : dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH ? DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH : DimensionType.SPATIAL;
 		this.reset();
 	}
 	
 	public JobXMLFileReader(Path p, DimensionType dim) {
 		super(p);
-		this.dim = dim == DimensionType.PLAN ? DimensionType.PLAN : dim == DimensionType.PLAN_AND_HEIGHT ? DimensionType.PLAN_AND_HEIGHT : DimensionType.SPATIAL;
+		this.dim = dim == DimensionType.PLAN ? DimensionType.PLAN : dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH ? DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH : dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH ? DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH : DimensionType.SPATIAL;
 		this.reset();
 	}
 	
@@ -407,7 +407,7 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 						}
 					}
 
-					else if (this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) {
+					else if (this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) {
 						if ((zenithAngle != null && !Double.isNaN(zenithAngle) && !Double.isInfinite(zenithAngle)) &&
 								(distance3d != null && !Double.isNaN(distance3d) && !Double.isInfinite(distance3d) && distance3d > 0)) {
 							double dist3d = (distance3d * (1.0 + ppm*1E-6)) + prismConstant;
@@ -444,8 +444,8 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 							}
 
 							double distance2d = dist2d + kDist2DRefra + kDist2DEarth;
-							double leveling   = dist3d * Math.cos(zenith) + kDeltaHRefra + kDeltaHEarth + station.getInstrumentHeight() - targetHeight;
-
+							double leveling   = dist3d * Math.cos(zenith) + kDeltaHRefra + kDeltaHEarth;
+							
 							distanceForUncertaintyModel = distance2d;
 							
 							TerrestrialObservationRow distanceRow = new TerrestrialObservationRow();
@@ -457,15 +457,25 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 							distanceRow.setDistanceApriori(distanceForUncertaintyModel);
 							this.horizontalDistances.add(distanceRow);
 							
-							if (this.dim == DimensionType.PLAN_AND_HEIGHT) {
+							if (this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) {
 								TerrestrialObservationRow levelingRow = new TerrestrialObservationRow();
-								levelingRow.setInstrumentHeight(0.0); // station.getInstrumentHeight() --> in dh integriert
 								levelingRow.setStartPointName(station.getStationName());
-								levelingRow.setReflectorHeight(0.0);  // targetHeight --> in dh integriert
 								levelingRow.setEndPointName(targetName);
-								levelingRow.setValueApriori(leveling);
+								
+								if (this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH) {
+									levelingRow.setInstrumentHeight(0.0); 
+									levelingRow.setReflectorHeight(0.0);
+									levelingRow.setValueApriori(leveling + station.getInstrumentHeight() - targetHeight);
+								}
+								else {
+									levelingRow.setInstrumentHeight(station.getInstrumentHeight());
+									levelingRow.setReflectorHeight(targetHeight); 
+									levelingRow.setValueApriori(leveling);
+								}
+
 								if (distanceForUncertaintyModel > 0)
 									levelingRow.setDistanceApriori(distanceForUncertaintyModel);
+								
 								this.leveling.add(levelingRow);
 							}
 						}
@@ -493,7 +503,7 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 			if (this.dim == DimensionType.PLAN && !this.points2d.isEmpty()) 
 				this.lastTreeItem = this.savePoints(itemName, TreeItemType.DATUM_POINT_2D_LEAF, this.points2d);
 
-			if ((this.dim == DimensionType.PLAN_AND_HEIGHT || this.dim == DimensionType.SPATIAL) && !this.points3d.isEmpty()) 
+			if ((this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH || this.dim == DimensionType.SPATIAL) && !this.points3d.isEmpty()) 
 				this.lastTreeItem = this.savePoints(itemName, TreeItemType.DATUM_POINT_3D_LEAF, this.points3d);
 
 			// Speichere Beobachtungen
@@ -530,13 +540,13 @@ public class JobXMLFileReader extends SourceFileReader<TreeItem<TreeItemValue>> 
 	}
 	
 	private void saveObservationGroups(boolean forceSaving) throws SQLException {
-		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.leveling.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.LEVELING)))
+		if ((this.dim == DimensionType.HEIGHT || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.leveling.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.LEVELING)))
 			this.lastTreeItem = this.saveObservationGroup(TreeItemType.LEVELING_LEAF, this.leveling);
 		
 		if (!this.directions.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.DIRECTION)))
 			this.lastTreeItem = this.saveObservationGroup(TreeItemType.DIRECTION_LEAF, this.directions);
 
-		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT) && !this.horizontalDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.HORIZONTAL_DISTANCE))) 
+		if ((this.dim == DimensionType.PLAN || this.dim == DimensionType.PLAN_AND_HEIGHT_INCLUSIVE_IH_TH || this.dim == DimensionType.PLAN_AND_HEIGHT_EXCLUSIVE_IH_TH) && !this.horizontalDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.HORIZONTAL_DISTANCE))) 
 			this.lastTreeItem = this.saveObservationGroup(TreeItemType.HORIZONTAL_DISTANCE_LEAF, this.horizontalDistances);
 
 		if (this.dim == DimensionType.SPATIAL && !this.slopeDistances.isEmpty() && (forceSaving || ImportOption.getInstance().isGroupSeparation(ObservationType.SLOPE_DISTANCE))) 
