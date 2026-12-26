@@ -52,12 +52,12 @@ public class PressureUnit extends Unit {
 		case PASCAL:
 			this.name         = i18n.getString("Unit.pascal.name", "Pascal");
 			this.abbreviation = i18n.getString("Unit.pascal.abbreviation", "Pa");
-			this.conversionFactorToHectopascal = 100.0;
+			this.conversionFactorToHectopascal = 0.01;
 		break;
 		case KILOPASCAL:
 			this.name         = i18n.getString("Unit.kilopascal.name", "Kilopascal");
 			this.abbreviation = i18n.getString("Unit.kilopascal.abbreviation", "kPa");
-			this.conversionFactorToHectopascal = 0.1;
+			this.conversionFactorToHectopascal = 10.0;
 		break;
 		case HECTOPASCAL:
 			this.name         = i18n.getString("Unit.hectopascal.name", "Hectopascal");
